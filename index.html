@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JS GAME</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f8f9fa;
+    }
+
+    .area {
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+      width: 70%;
+      max-width: 750px;
+    }
+
+    .choice {
+
+      padding: 20px;
+      border-radius: 10px;
+      min-height: 120px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      max-width: 250px;
+      margin: 0 auto;
+
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .choice img {
+      max-width: 100px;
+      max-height: 100px;
+    }
+
+    .option-btn {
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .option-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .option-btn img {
+      width: 80px;
+      height: 80px;
+    }
+
+    .popup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .popup-box {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+      animation: popIn 0.3s ease;
+      background: rgba(255, 255, 255, 0.58);
+      border-radius: 16px;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(8.6px);
+      -webkit-backdrop-filter: blur(8.6px);
+      border: 1px solid rgba(255, 255, 255, 0.59);
+    }
+
+    .popup-box h2 {
+      margin-bottom: 15px;
+    }
+
+    .popup-box img {
+      width: 120px;
+      margin: 15px 0;
+    }
+
+    .popup-box button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+
+    }
+
+    .popup-box button:hover {
+
+      transform: scale(1.1);
+
+    }
+
+    #myVideo {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      min-width: 100%;
+      min-height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    .content {
+      position: fixed;
+      width: 100%;
+      background: rgba(255, 255, 255, 0);
+      border-radius: 16px;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.43);
+
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <video autoplay muted loop id="myVideo">
+    <source src="./images/3583029-hd_1920_1080_25fps.mp4" type="video/mp4">
+  </video>
+
+  <div class="area text-center content">
+    <h1 class="mb-4 text-light">Rock Paper Scissor</h1>
+
+    <div class="row mb-4">
+      <div class="col-lg-6">
+        <h3 id="displayUser" class="text-warning">User</h3>
+        <div id="userChoice" class="choice"></div>
+      </div>
+      <div class="col-lg-6">
+        <h3 class="text-light">Engine</h3>
+        <div id="engineChoice" class="choice"></div>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <h4 id="result" class="mb-4 text-primary">Make your move!</h4>
+    <p id="scoreBoard" class="mb-5 text-light">User: 0 | Engine: 0</p>
+
+    <!-- Options -->
+    <div class="d-flex justify-content-center gap-4 flex wrap">
+
+      <div class="option-btn" onclick="play('rock')">
+        <img src="./images/rock.png" alt="Rock">
+
+      </div>
+
+      <div class="option-btn" onclick="play('paper')">
+        <img src="./images/paper.png" alt="Paper">
+      </div>
+
+
+      <div class="option-btn" onclick="play('scissors')">
+        <img src="./images/scissor.png" alt="Scissors">
+      </div>
+
+    </div>
+  </div>
+  </div>
+
+  <!-- Popup -->
+  <div id="popup" class="popup-overlay">
+    <div class="popup-box">
+      <h2 id="popMessage">You Win!</h2>
+      <img id="popImage" src="" alt="Result Image">
+      <br>
+      <button class="btn btn-success me-3" onclick="replay()">Replay</button>
+      <button class="btn btn-danger" onclick="logout()">Exit</button>
+
+    </div>
+  </div>
+</body>
+<script>
+  let userScore = 0;
+  let engineScore = 0;
+  const images = {
+    rock: "./images/rock.png",
+    paper: "./images/paper.png",
+    scissors: "./images/scissor.png",
+  };
+  const popImages = {
+    win: "./images/win.webp",
+    lose: "./images/lose.jpg",
+    draw: "./images/draw.webp"
+  }
+
+  // login
+  if (localStorage.getItem("username")) {
+    displayUser.innerHTML = localStorage.getItem("username")
+  }
+  else {
+    alert("please login")
+    window.location = "login.html"
+  }
+  function logout() {
+    localStorage.clear()
+    userScore = 0;
+    engineScore = 0;
+    window.location = "login.html"
+  }
+
+  function play(userChoice) {
+    if (document.getElementById("popup").style.display === "flex") return;
+    const choices = ["rock", "paper", "scissors"];
+    const engineChoice = choices[Math.floor(Math.random() * 3)];
+
+    document.getElementById("userChoice").innerHTML = `<img src="${images[userChoice]}" alt="${userChoice}">`;
+    document.getElementById("engineChoice").innerHTML = `<img src="${images[engineChoice]}" alt="${engineChoice}">`;
+
+    let result = "";
+    let popMessage = "";
+    let popImage = "";
+
+
+
+    if (userChoice === engineChoice) {
+      result = "It's a Draw!";
+      popMessage = "It's a Draw!";
+      popImage = popImages.draw;
+    } else if (
+      (userChoice === "rock" && engineChoice === "scissors") ||
+      (userChoice === "paper" && engineChoice === "rock") ||
+      (userChoice === "scissors" && engineChoice === "paper")
+    ) {
+      result = "You Win!";
+      popMessage = "You Win!";
+      popImage = popImages.win;
+      userScore++;
+    } else {
+      result = "You Lose!";
+      popMessage = "You Lose!";
+      popImage = popImages.lose;
+      engineScore++;
+    }
+    
+    document.getElementById("result").innerText = result;
+    document.getElementById("scoreBoard").innerText = `User: ${userScore} | Engine: ${engineScore}`;
+
+
+    setTimeout(() => {
+      showPopup(popMessage, popImage);
+    }, 600);
+  }
+
+  function showPopup(message, image) {
+    document.getElementById("popMessage").innerText = message;
+    document.getElementById("popImage").src = image;
+    document.getElementById("popup").style.display = "flex";
+  }
+
+  function replay() {
+    document.getElementById("popup").style.display = "none";
+    document.getElementById("userChoice").innerHTML = "";
+    document.getElementById("engineChoice").innerHTML = "";
+    document.getElementById("result").innerText = "Make your move!";
+  }
+
+</script>
+
+</html>
